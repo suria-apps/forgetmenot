@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, from, switchMap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { SupabaseService } from '../services/supabase';
+import { CommandResult } from '../../shared/models/command.model';
 
 @Injectable({
   providedIn: 'root',
@@ -24,9 +25,9 @@ export class CommandsService {
     );
   }
 
-  dispatchCommand(input: string): Observable<unknown> {
+  dispatchCommand(input: string): Observable<CommandResult> {
     return this.getHeaders().pipe(
-      switchMap((headers) => this.http.post<unknown>(this.apiUrl, { input }, { headers })),
+      switchMap((headers) => this.http.post<CommandResult>(this.apiUrl, { input }, { headers })),
     );
   }
 }

@@ -15,7 +15,7 @@ export class CommandEffects {
       ofType(commandActionTypes.dispatchCommandRequest),
       concatMap(({ userInput }) => {
         return this.commandsApiService.dispatchCommand(userInput).pipe(
-          switchMap((result: any) => {
+          switchMap((result) => {
             if (result.function === 'createNote') {
               return [
                 noteActionTypes.createNoteSuccess({ note: result.note }),
