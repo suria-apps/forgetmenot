@@ -9,6 +9,7 @@ import { LoginModal } from './features/auth/components/login-modal/login-modal';
 import * as authActionTypes from '../app/features/auth/state/auth.actions';
 import { selectCommandLoading } from './features/commands/state/command.selectors';
 import { Grid } from './features/grid/grid';
+import { NoteCrudFacade } from './features/notes/state/note.facade';
 
 @Component({
   selector: 'app-root',
@@ -19,7 +20,9 @@ import { Grid } from './features/grid/grid';
 export class App implements OnInit {
   private readonly store = inject(Store);
   private readonly authFacade = inject(AuthFacade);
+  private readonly noteFacade = inject(NoteCrudFacade);
   protected readonly title = signal('forgetmenot');
+  readonly isGridViewable = this.noteFacade.isGridViewable;
 
   ngOnInit(): void {
     this.store.dispatch(authActionTypes.checkSession());
