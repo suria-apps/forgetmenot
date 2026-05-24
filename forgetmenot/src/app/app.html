@@ -20,4 +20,6 @@
     <button class="logout-button" (click)="onLogOut(); $event.stopPropagation()">Logout</button>
   }
 </div>
-<app-grid></app-grid>
+@if (isGridViewable()) {
+  <app-grid></app-grid>
+}

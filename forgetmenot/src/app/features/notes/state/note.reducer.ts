@@ -11,23 +11,16 @@ export const initialState: NoteState = {
 
 export const noteReducer = createReducer(
   initialState,
-  on(noteActionTypes.createNoteRequest, (state) => ({
-    ...state,
-    loading: true,
-  })),
   on(noteActionTypes.createNoteSuccess, (state, { note }) => ({
     ...state,
     loading: false,
+    gridViewable: false,
     notes: [note, ...state.notes],
   })),
   on(noteActionTypes.createNoteFailure, (state, { error }) => ({
     ...state,
     loading: false,
     error,
-  })),
-  on(noteActionTypes.getNotesRequest, (state) => ({
-    ...state,
-    loading: true,
   })),
   on(noteActionTypes.getNotesSuccess, (state, { notes }) => ({
     ...state,
@@ -46,6 +39,6 @@ export const noteReducer = createReducer(
   })),
   on(noteActionTypes.disableGridRequest, (state) => ({
     ...state,
-    gridViewable:false
-  }))
+    gridViewable: false,
+  })),
 );

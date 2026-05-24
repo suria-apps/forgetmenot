@@ -13,9 +13,7 @@ import { Note } from '../../shared/models/note.model';
   styleUrl: './grid.css',
 })
 export class Grid {
-  private readonly store = inject(Store);
   private readonly noteFacade = inject(NoteCrudFacade);
-  gridViewable = this.store.selectSignal(selectIsGridViewable);
 
   notes$ = this.noteFacade.notes$;
 }

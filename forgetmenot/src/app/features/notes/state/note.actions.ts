@@ -1,14 +1,10 @@
 import { createAction, props } from '@ngrx/store';
 import { Note } from '../../../shared/models/note.model';
 
-export const getNotesRequest = createAction('[Note] Get User Notes Request');
-
 export const getNotesSuccess = createAction(
-  '[Note] Retrieved Successully',
+  '[Note] Retrieved Successfully',
   props<{ notes: Note[] }>(),
 );
-
-export const createNoteRequest = createAction('[Note] Create Request', props<{ note: string }>());
 
 export const createNoteSuccess = createAction(
   '[Note] Created Succesfully',

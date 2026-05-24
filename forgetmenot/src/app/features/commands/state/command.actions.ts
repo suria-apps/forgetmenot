@@ -11,6 +11,6 @@ export const dispatchCommandSuccess = createAction(
 );
 
 export const dispatchCommandFailure = createAction(
-  '[Command] Dipatch Failed',
+  '[Command] Dispatch Failed',
   props<{ error: unknown }>(),
 );
